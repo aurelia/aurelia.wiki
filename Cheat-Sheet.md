@@ -26,7 +26,7 @@
 
 <dl>
   <dt>Spec</dt>
-  <dd>[https://github.com/aurelia/aurelia/issues/397](https://github.com/aurelia/aurelia/issues/397)</dd>
+  <dd><a href="https://github.com/aurelia/aurelia/issues/397">https://github.com/aurelia/aurelia/issues/397</a></dd>
   <dt>Status</dt>
   <dd>0/Discussion</dd>
 </dl>
