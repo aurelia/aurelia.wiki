@@ -71,7 +71,7 @@ To make a custom element available in your local component, pass the custom elem
 
 <dl>
   <dt>Spec</dt>
-  <dd>https://github.com/aurelia/aurelia/issues/116</dd>
+  <dd><a href="https://github.com/aurelia/aurelia/issues/116">https://github.com/aurelia/aurelia/issues/116</a></dd>
   <dt>Status</dt>
   <dd>1/Finalizing</dd>
 </dl>
