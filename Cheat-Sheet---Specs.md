@@ -15,7 +15,7 @@
 - [Application Startup](#application-startup)
 - Components
   - [Register a globally available custom element](#register-a-globally-available-custom-element)
-  - Register Local
+  - [Register a locally available custom element](#register-a-locally-available-custom-element)
 - Routing
   - Adding a Router
   - [Router Configuration](#router-configuration)
