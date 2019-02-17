@@ -1,3 +1,15 @@
+<!-- Section Template
+
+# Title
+
+<dl>
+  <dt>Spec</dt>
+  <dd>n/a</dd>
+</dl>
+
+-->
+
+
 # Cheat Sheet / Specs
 
 - [Application Startup](#application-startup)
@@ -12,35 +24,25 @@
 
 # Application Startup
 
-*Spec: https://github.com/aurelia/aurelia/issues/397* <br />
-*Status: 0/Discussion*
+<dl>
+  <dt>Spec</dt>
+  <dd>https://github.com/aurelia/aurelia/issues/397</dd>
+  <dt>Status</dt>
+  <dd>0/Discussion</dd>
+</dl>
 
-To start an Aurelia application, create a `new Aurelia()` object with a target `host`, a root `component`, and an optional list of `plugins`, and call `start()`.
+To start an Aurelia application, create a `new Aurelia()` object with a target `host` and a root `component` and call `start()`.
 
 ```ts
-import { Aurelia } from '@aurelia/jit-html-browser';
+import { DebugConfiguration } from '@aurelia/debug';
 import { BasicConfiguration } from '@aurelia/jit-html-browser';
-import { ThirdPartyPlugin } from 'third-party-plugin';
-import { RootComponent } from 'pages/root';
+import { Aurelia } from '@aurelia/runtime';
+import { ShellComponent } from './shell';
 
-// Object API.
-const app = new Aurelia({
-  host: 'my-host-element',
-  component: RootComponent
-  plugins: [
-    BasicCofiguration,
-    ThirdPartyPlugin
-  ]
-}).start();
-
-// Fluent API.
-const app = new Aurelia()
-  .host('my-host-element')
-  .component(RootComponent)
-  .plugins([
-    BasicCofiguration,
-    ThirdPartyPlugin
-  ])
+new Aurelia()
+  .register(BasicConfiguration, DebugConfiguration)
+  .app({ host: document.querySelector('body'), component: new ShellComponent() })
+  .plugins([])
   .start();
 ```
 
@@ -53,7 +55,7 @@ const app = new Aurelia()
   <dd>n/a</dd>
 </dl>
 
-Use the `.register()` method on your Aurelia app.
+To make a custom element globally available to your application, pass the custom element constructor to the `.register()` method on your Aurelia app.
 
 ```ts
 import CardCustomElement from './components/card';
@@ -64,7 +66,21 @@ new Aurelia()
   .start();
 ```
 
-## Register Local
+## Register a locally available custom element 
+
+To make a custom element available in your local component, pass the custom element constructor to the `dependencies` array in the `@customElement` decorator.
+
+<dl>
+  <dt>Spec</dt>
+  <dd>n/a</dd>
+</dl>
+
+```ts
+import CardCustomElement from './components/card';
+
+@customElement({ name: 'body', template, dependencies: [<any>CardCustomElement] })
+export class ShellComponent { }
+```
 
 # Routing
 
