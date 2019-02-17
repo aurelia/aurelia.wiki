@@ -42,7 +42,6 @@ import { ShellComponent } from './shell';
 new Aurelia()
   .register(BasicConfiguration, DebugConfiguration)
   .app({ host: document.querySelector('body'), component: new ShellComponent() })
-  .plugins([])
   .start();
 ```
 
@@ -72,7 +71,9 @@ To make a custom element available in your local component, pass the custom elem
 
 <dl>
   <dt>Spec</dt>
-  <dd>n/a</dd>
+  <dd>https://github.com/aurelia/aurelia/issues/116</dd>
+  <dt>Status</dt>
+  <dd>1/Finalizing</dd>
 </dl>
 
 ```ts
